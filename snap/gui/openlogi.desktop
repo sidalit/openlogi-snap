@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenLogi
+Comment=Configure Logitech mice and keyboards
+Exec=openlogi
+Icon=input-mouse
+Terminal=false
+StartupWMClass=org.openlogi.openlogi
+Categories=Settings;HardwareSettings;
+Keywords=logitech;mouse;hid;remap;dpi;
+StartupNotify=true

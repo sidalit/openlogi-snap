@@ -1,0 +1,93 @@
+name: openlogi
+base: core26
+version: '0.9.0'
+title: OpenLogi
+summary: Configure Logitech mice and keyboards
+description: |
+  OpenLogi is a desktop application and CLI for configuring Logitech HID++
+  devices, including button mappings, sensitivity, scrolling and battery status.
+
+  This experimental build requires a compatible gadget to provide a hidraw
+  slot for the device. Connect that slot and enable hardware discovery:
+
+     sudo snap connect openlogi:hidraw <gadget>:<slot>
+     sudo snap connect openlogi:hardware-observe
+
+  Button remapping also requires host device permissions and these connections:
+
+     sudo snap connect openlogi:raw-input
+     sudo snap connect openlogi:uinput
+license: MIT OR Apache-2.0
+grade: devel
+confinement: strict
+website: https://openlogi.org/
+source-code:
+  - https://github.com/AprilNEA/OpenLogi
+  - https://github.com/sidalit/openlogi-snap
+issues:
+  - https://github.com/AprilNEA/OpenLogi/issues
+  - https://github.com/sidalit/openlogi-snap/issues
+contact: https://github.com/sidalit/openlogi-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  openlogi:
+    command: bin/openlogi-desktop
+    extensions: [gnome]
+    plugs:
+      - hardware-observe
+      - hidraw
+      - network
+      - raw-input
+      - uinput
+  cli:
+    command: bin/openlogi
+    extensions: [gnome]
+    plugs:
+      - hardware-observe
+      - hidraw
+      - network
+
+parts:
+  openlogi:
+    plugin: rust
+    source: https://github.com/AprilNEA/OpenLogi.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: stable
+    build-packages:
+      - adwaita-icon-theme
+      - build-essential
+      - clang
+      - libclang-dev
+      - libfontconfig-dev
+      - librsvg2-bin
+      - libssl-dev
+      - libudev-dev
+      - libwayland-dev
+      - libx11-xcb-dev
+      - libxkbcommon-x11-dev
+      - libzstd-dev
+    stage-packages:
+      - libxkbcommon-x11-0
+    build-environment:
+      - CARGO_PROFILE_RELEASE_LTO: 'off'
+      - CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+    override-build: |
+      # The upstream logo has a separate redistribution restriction.
+      rsvg-convert --width 512 --height 512 \
+        /usr/share/icons/Adwaita/scalable/devices/input-mouse.svg \
+        > design/icon/openlogi-512.png
+      cargo build --locked --release --jobs "$CRAFT_PARALLEL_BUILD_COUNT" \
+        -p openlogi -p openlogi-desktop -p openlogi-overlay -p openlogi-agent \
+        --bin openlogi --bin openlogi-desktop --bin openlogi-overlay --bin openlogi-agent
+      install -Dm755 -t "$CRAFT_PART_INSTALL/bin" \
+        target/release/openlogi target/release/openlogi-desktop \
+        target/release/openlogi-overlay target/release/openlogi-agent
+      install -Dm644 -t "$CRAFT_PART_INSTALL/usr/share/doc/openlogi" \
+        LICENSE-APACHE LICENSE-MIT
+      install -Dm644 /usr/share/doc/adwaita-icon-theme/copyright \
+        "$CRAFT_PART_INSTALL/usr/share/doc/openlogi/ADWAITA-LICENSE"
