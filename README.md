@@ -10,7 +10,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architectures: amd64 and arm64](https://img.shields.io/badge/Architectures-amd64%20%7C%20arm64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [OpenLogi](https://github.com/AprilNEA/OpenLogi), a desktop application and CLI for Logitech HID++ devices.
 
@@ -31,7 +31,14 @@ sudo snap connect openlogi:hardware-observe
 
 Launch OpenLogi from your application menu or use `openlogi.cli`. Button remapping requires `raw-input`, `uinput` and the upstream device permissions. See the [Linux setup guide](https://github.com/AprilNEA/OpenLogi/blob/v0.9.0/docs/INSTALL-linux.md).
 
-Start at Login is unavailable. The desktop app starts its helper when launched.
+## Configure
+
+There are no `snap set` options.
+
+## Limitations
+
+- Device access needs a gadget `hidraw` slot, which stock Ubuntu Desktop does not provide.
+- Start at Login is unavailable. The desktop app starts its helper when launched.
 
 ## Build
 
