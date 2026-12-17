@@ -49,4 +49,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/openlogi-snap/blob/main/LICENSE).
