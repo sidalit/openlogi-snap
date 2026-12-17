@@ -44,7 +44,7 @@ snapcraft pack
 
 ## Support
 
-- **Snap issues:** [open a packaging issue](https://github.com/sidalit/openlogi-snap/issues).
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/openlogi-snap/issues).
 - **Application bugs:** [report them upstream](https://github.com/AprilNEA/OpenLogi/issues).
 
 ## License
