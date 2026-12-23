@@ -4,16 +4,26 @@ version: '0.9.0'
 title: OpenLogi
 summary: Configure Logitech mice and keyboards
 description: |
-  OpenLogi is a desktop application and CLI for configuring Logitech HID++
-  devices, including button mappings, sensitivity, scrolling and battery status.
+  OpenLogi configures Logitech HID++ mice and keyboards, including button
+  mappings, sensitivity, scrolling and battery status.
 
-  This experimental build requires a compatible gadget to provide a hidraw
-  slot for the device. Connect that slot and enable hardware discovery:
+  **Getting started**
+
+  Connect your device as shown below, then open OpenLogi from your
+  application menu. To list your devices from a terminal:
+
+     openlogi.cli list
+
+  **Access**
+
+  OpenLogi needs a hidraw slot for your device, which stock Ubuntu Desktop
+  does not provide. On a system with a gadget that provides one, run:
 
      sudo snap connect openlogi:hidraw <gadget>:<slot>
      sudo snap connect openlogi:hardware-observe
 
-  Button remapping also requires host device permissions and these connections:
+  Remapping buttons also needs host permissions for the input devices and
+  these connections:
 
      sudo snap connect openlogi:raw-input
      sudo snap connect openlogi:uinput
