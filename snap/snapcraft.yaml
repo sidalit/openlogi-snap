@@ -1,6 +1,6 @@
 name: openlogi
 base: core26
-version: '0.9.0'
+version: '0.9.1'
 title: OpenLogi
 summary: Configure Logitech mice and keyboards
 description: |
